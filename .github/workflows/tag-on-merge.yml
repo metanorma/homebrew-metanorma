@@ -1,0 +1,60 @@
+# tag-on-merge: when the cask's product version moves on main (a release
+# bump PR merge — the release-tag flow's or a hand roll), mint
+# `v<version>` on the merge commit. The tag marks the first cut of that
+# product version on main, as the old release-tag flow minted it; the tap
+# itself serves from the branch.
+#
+# The cask's `version` line is the canonical read: the formula and cask
+# move together in a release bump, and a respin (v1.17.0-N) re-points only
+# the cask's pkg URL — the version stays, the tag stays.
+#
+# Idempotent: a push that does not move the version is a loud no-op; a
+# re-run recomputes. Tags move forward only — an existing tag is left
+# untouched, never re-pointed (the v1.17.0-5 respin fan-out failed the old
+# flow's tag step on "already exists").
+name: tag-on-merge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Casks/metanorma.rb
+      - Formula/metanorma.rb
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-on-merge
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: mint the release tag for the new version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          # The org PAT, matching the release-tag flow's credentials — the
+          # tag push stays visible to any future tag-triggered workflow (a
+          # GITHUB_TOKEN push is invisible to triggers).
+          token: ${{ secrets.METANORMA_CI_PAT_TOKEN }}
+
+      - name: mint the tag
+        run: |
+          set -euo pipefail
+          read_version() { sed -n 's/^  version "\(.*\)"$/\1/p' "$1"; }
+          new_v="$(read_version Casks/metanorma.rb)"
+          [ -n "$new_v" ] || { echo "::error::the cask carries no version line"; exit 1; }
+          old_v="$(git show 'HEAD~1:Casks/metanorma.rb' > /tmp/cask-old.rb && read_version /tmp/cask-old.rb)"
+          [ "$new_v" != "$old_v" ] || { echo "cask version unchanged ($new_v) — nothing to tag"; exit 0; }
+          if git ls-remote --exit-code --tags origin "refs/tags/v$new_v" >/dev/null 2>&1; then
+            echo "tag v$new_v already exists — skipping (respin; tags move forward only)"
+            exit 0
+          fi
+          git config user.name metanorma-ci
+          git config user.email metanorma-ci@users.noreply.github.com
+          git tag "v$new_v"
+          git push origin "v$new_v"
+          echo "tagged v$new_v on $(git rev-parse HEAD) — the tap's release marker for $new_v"
