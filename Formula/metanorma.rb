@@ -4,8 +4,8 @@ class Metanorma < Formula
   desc "Publishing standards for tomorrow, today"
   homepage "https://www.metanorma.org"
 
-  url "https://github.com/metanorma/metanorma-cli/archive/refs/tags/v1.17.0.tar.gz"
-  sha256 "0f51f4110e84605c0613babe452b5a4692436c275c855781d2954353f8f5961c"
+  url "https://github.com/metanorma/metanorma-cli/archive/refs/tags/v1.18.9.tar.gz"
+  sha256 "3e82bb6a2ce430762f3e486f0a63290144d5b1d1368e4f9211601747662954ee"
 
   license "BSD-2-Clause"
   revision 1
@@ -19,15 +19,15 @@ class Metanorma < Formula
   on_macos do
     on_arm do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.17.0-6/metanorma-darwin-arm64.tgz"
-        sha256 "118ddba51566759ee1e420ed520438a6d3a9db2325d5a3dc55055e750645dd2a"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.18.9-2/metanorma-darwin-arm64.tgz"
+        sha256 "f07c606ef4c95ef95e37062ad9723939ca5b70878a17fbb3d2843d22835be8ed"
       end
     end
 
     on_intel do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.17.0-6/metanorma-darwin-x86_64.tgz"
-        sha256 "3211125cfa960f1715c040a013f8598bd4938bcffad6baeea1b9c7184e0e4cf9"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.18.9-2/metanorma-darwin-x86_64.tgz"
+        sha256 "99df05ca1ad753731bcc9749c81f3bba39498af1fcc265fe1e8f45592dd47bf7"
       end
     end
   end
@@ -37,15 +37,15 @@ class Metanorma < Formula
 
     on_arm do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.17.0-6/metanorma-linux-arm64.tgz"
-        sha256 "d6014bcf41b0de2e37013b6f1e0fad90a9c406f3bb257bec8ee1d75867290581"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.18.9-2/metanorma-linux-arm64.tgz"
+        sha256 "45ddeec769779ebfc4760075ddc0407d47f1a3107cc4673063be1c9a9d0628af"
       end
     end
 
     on_intel do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.17.0-6/metanorma-linux-x86_64.tgz"
-        sha256 "919e5a41de282895a2fde0cd3c93393e8189618c7a58856248042afd4295e07d"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.18.9-2/metanorma-linux-x86_64.tgz"
+        sha256 "5c8622ec446736e4a06e80e8d85757f338b89c5a314048fd62686fbd9de802fc"
       end
     end
   end
