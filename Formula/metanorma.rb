@@ -19,15 +19,15 @@ class Metanorma < Formula
   on_macos do
     on_arm do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-darwin-arm64.tgz"
-        sha256 "22c109a6666de20abcab506c466d142a9083d2d64a6ead7d008427d28b916e7f"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1-2/metanorma-darwin-arm64.tgz"
+        sha256 "c11e009b07b952559c397ee4a45d8abd3a68717fe4dd69ebece70d4f293094b4"
       end
     end
 
     on_intel do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-darwin-x86_64.tgz"
-        sha256 "030cbdbe48218a7110e5919f08a1095e2c2d6de252936100a882f481a639adde"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1-2/metanorma-darwin-x86_64.tgz"
+        sha256 "787012aecb0f6cf4000088ffb2fa47296e682c982e5493cc47fcd02f891cc651"
       end
     end
   end
@@ -37,15 +37,15 @@ class Metanorma < Formula
 
     on_arm do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-arm64.tgz"
-        sha256 "cb57fad448e523aca4ca677bc887d16e8a86c1665d643bd4c03a905cfbd6bbfc"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1-2/metanorma-linux-arm64.tgz"
+        sha256 "91bf5cd197d402fb32e2e42fd7b52e988e38be851192fc27c426088cd40a3955"
       end
     end
 
     on_intel do
       resource "packed-mn" do
-        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-linux-x86_64.tgz"
-        sha256 "519376d3dbb84341978b0e93f2becd362ef2027d46104833981074ea13160e78"
+        url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1-2/metanorma-linux-x86_64.tgz"
+        sha256 "9a412352de905457f9fd721d59fb28f48613f145b3d84b81cbb97fdd5a562388"
       end
     end
   end
