@@ -1,9 +1,9 @@
 cask "metanorma" do
-  version "1.19.1"
-  sha256 "5869ffe1bf75f4c0a1fd0a1bd475c8d650167ced2c8293301027ce01152de241"
+  version "1.19.2"
+  sha256 "dcbc70ace6072d1fef63bfd32271b791fa52f3f6fcbe52d79b8658bbfa13b409"
 
   # The pkg comes from the packed-metanorma v1.18.6 release.
-  url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.1/metanorma-setup-#{version}-macos-arm64.pkg"
+  url "https://github.com/metanorma/packed-metanorma/releases/download/v1.19.2/metanorma-setup-#{version}-macos-arm64.pkg"
   name "Metanorma"
   desc "Publishing standards for tomorrow, today"
   homepage "https://www.metanorma.org/"
