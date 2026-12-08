@@ -8,8 +8,8 @@ class MetanormaDev < Formula
   homepage "https://www.metanorma.org"
 
   # > formula-set-version.sh metanorma-cli #
-  url "https://github.com/metanorma/metanorma-cli/archive/refs/tags/v1.19.1.tar.gz"
-  sha256 "bf191a9052769c0914a6fe8aca0c4ebe9f95c2b2be4487ec44034389682bd0ff"
+  url "https://github.com/metanorma/metanorma-cli/archive/refs/tags/v1.19.2.tar.gz"
+  sha256 "b2bac116039e96b525b1b1bff1b198dc158089dddc34c052ef2263918156d6b9"
   # < formula-set-version.sh metanorma-cli #
 
   license "BSD-2-Clause"
